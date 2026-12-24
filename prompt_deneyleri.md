@@ -56,4 +56,4 @@ Amaç, iki farklı promptun sonuçlarını aynı üç kurgusal e-posta üzerinde
 | 3 | Normal | İnsan kontrolü |
 
 ## 8. Yorum
-Açık örneklerde (1 ve 2) iki prompt aynı sonucu vermiştir. Fark, belirsiz olan üçüncü e-postada ortaya çıkmıştır. Temel prompt yalnızca içeriğe bakarak e-postayı normal saymış, geliştirilmiş prompt ise gönderen adresindeki farklılığı fark edip insan kontrolü önermiştir. Bence ayrıntılı ölçütler ve üçüncü bir kategori, riskli durumlarda daha güvenli karar verilmesini sağlıyor. Ancak üç örnek, genel bir başarı sonucu çıkarmak için yeterli değildir.
+İki prompt ilk iki e-postada aynı sonucu verdi, üçüncü e-postada ise farklı karar verdi. Bence kota e-postasında temel prompt haklı, çünkü e-posta şifre istemiyor. Yine de bu e-posta bana gelseydi bilgiyi okulun sitesinden kendim kontrol ederdim. Geliştirilmiş promptta beni rahatsız eden nokta, cevabın fazla uzun olmasıydı.
