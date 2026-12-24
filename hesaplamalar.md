@@ -5,7 +5,7 @@ Spam e-posta tespit sisteminin amacı, gelen e-postaların istenmeyen veya zarar
 
 Sistem, e-postaları inceleyerek spam olarak değerlendirdiği mesajları spam klasörüne yönlendirir. Normal olduğunu düşündüğü e-postaları ise gelen kutusunda bırakır.
 
-Bu sayede kullanıcıların gereksiz mesajlarla karşılaşma ihtimali azaltılır ve şüpheli e-postalara karşı daha dikkatli olmaları sağlanır.
+Bu sayede kullanıcıların gereksiz mesajlarla karşılaşma ihtimali azalır ve şüpheli e-postalara karşı daha dikkatli olmaları sağlanır.
 
 2. Sistemin Girdileri ve Çıktıları
 Girdiler
@@ -42,7 +42,7 @@ Normal e-postaların 144 tanesi doğru şekilde normal olarak bırakılmış, 16
 
 Spam tespit sisteminde iki farklı hata türü bulunmaktadır.
 
-Yanlış Pozitif (False Positive)
+4.1. Yanlış Pozitif (False Positive)
 
 Normal bir e-postanın yanlışlıkla spam olarak işaretlenmesidir.
 
@@ -50,7 +50,7 @@ Bu çalışmada 16 normal e-posta yanlışlıkla spam olarak sınıflandırılm�
 
 Örneğin önemli bir okul duyurusunun spam klasörüne düşmesi bu duruma örnek verilebilir.
 
-Yanlış Negatif (False Negative)
+4.2. Yanlış Negatif (False Negative)
 
 Gerçek bir spam e-postanın spam olarak işaretlenmemesidir.
 
@@ -123,7 +123,7 @@ Sonuç olarak normal e-postaların %10'u yanlışlıkla spam olarak işaretlenme
 
 Sistem toplam 46 e-postayı spam olarak işaretlemiştir. Bunların 30 tanesi gerçekten spamdir.
 
-Bu hesaplama, spam olarak işaretlenen bir e-postanın doğru olma ihtimalini gösterir.
+Bu hesaplama, spam olarak işaretlenen bir e-postanın gerçekten spam olma ihtimalini gösterir.
 
 Formül:
 
