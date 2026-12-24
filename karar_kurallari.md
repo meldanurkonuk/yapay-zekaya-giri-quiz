@@ -3,9 +3,7 @@ Spam E-posta Karar Kuralları
 
 Spam karar sisteminin amacı, e-postalara verilen spam skorlarına göre hangi işlemin yapılacağını belirlemektir.
 
-Her e-posta için 0 ile 100 arasında bir spam skoru oluşturulur.
-
-Skor yükseldikçe e-postanın spam olma ihtimali de yükselir. Ancak bu skor tek başına kesin bir doğruluk garantisi vermez.
+Her e-posta için 0 ile 100 arasında bir spam skoru oluşturulur. Skor yükseldikçe e-postanın spam olma ihtimali de yükselir. Ancak bu skor tek başına kesin bir doğruluk garantisi vermez.
 
 Bu nedenle sistemde üç farklı karar kategorisi kullanılmaktadır.
 
