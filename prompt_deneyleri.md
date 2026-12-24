@@ -1,84 +1,59 @@
-Üretken Yapay Zekâ ile Spam E-posta Tespiti – Prompt Deneyleri
-1. Deneyin Amacı
+# Üretken Yapay Zekâ ile Spam E-posta Tespiti – Prompt Deneyleri
 
-Bu çalışmanın amacı, üretken yapay zekânın e-postaları spam veya normal olarak değerlendirmesini sağlamak ve farklı promptların sonuçlarını karşılaştırmaktır.
+## 1. Deneyin Amacı
+Amaç, iki farklı promptun sonuçlarını aynı üç kurgusal e-posta üzerinde karşılaştırmaktır.
 
-İlk olarak basit bir prompt hazırlanmıştır. Daha sonra e-postanın farklı özelliklerini dikkate alan geliştirilmiş bir prompt oluşturulmuştur.
+**Kullanılan araç:** Claude (Claude Sonnet 5.6). İki prompt aynı sohbette denenmiştir ve model beklenen sonuçları önceden bilmektedir. Bu durum sonuçları etkilemiş olabilir.
 
-İki prompt da aynı üç kurgusal e-posta örneği üzerinde değerlendirilmiştir.
+## 2. Temel Prompt
+> Sen bir spam e-posta tespit asistanısın. Sana verilen e-posta içeriğini incele ve spam olup olmadığını değerlendir. E-postayı "Spam" veya "Normal" olarak sınıflandır. Kararını verirken e-postanın genel içeriğini ve kullanılan ifadeleri dikkate al. Sonucu belirt ve kısa bir açıklama yap.
 
-2. Birinci Prompt: Temel Prompt
+## 3. Geliştirilmiş Prompt
+> Sen dikkatli ve güvenlik odaklı bir spam e-posta analiz asistanısın. Sana verilen e-postayı ayrıntılı şekilde incele. Şunları dikkate al: gönderen adresi, konu başlığı, mesajın amacı ve ifadeleri, şüpheli bağlantılar, acele ettiren ifadeler, şifre veya kişisel bilgi talepleri.
+>
+> E-postayı "Spam", "Normal" veya "Şüpheli / İnsan kontrolü gerekli" olarak sınıflandır. Şunları sun: gönderen, konu, içerik ve bağlantı değerlendirmesi, spam skoru (0-100), nihai karar ve kısa gerekçe. Eksik bilgilerden kesin sonuç çıkarma, şüpheli durumlarda insan kontrolü öner.
 
-Aşağıdaki prompt, e-postanın genel içeriğine göre spam olup olmadığını değerlendirmek için hazırlanmıştır.
+## 4. Kurgusal E-posta Örnekleri
 
-Temel Prompt Metni
-Sen bir spam e-posta tespit asistanısın.
+### E-posta 1
+**Gönderen:** odul-kazandin@example.invalid
+**Konu:** TEBRİKLER! Büyük ödülü kazandınız!
+**İçerik:** Yapılan çekilişte büyük ödülü kazandınız. Ödülünüzü bugün almazsanız hakkınızı kaybedeceksiniz. Hesap şifrenizi ve kişisel bilgilerinizi şu bağlantıdan girin: https://odul-dogrula.example.invalid
 
-Sana verilen e-posta içeriğini incele ve bunun spam olup olmadığını değerlendir.
+### E-posta 2
+**Gönderen:** ogrenci.isleri@universite.example
+**Konu:** Ders kayıt tarihleri
+**İçerik:** Değerli öğrenciler, bahar dönemi ders kayıtları akademik takvimde belirtilen tarihlerde yapılacaktır. Sorularınız için danışmanınıza başvurabilirsiniz.
 
-E-postayı iki kategoriden biriyle sınıflandır:
+### E-posta 3
+**Gönderen:** destek@universite-hesap.example
+**Konu:** E-posta kotanız dolmak üzere
+**İçerik:** Merhaba, e-posta kotanızın %90'ı dolmuştur. Ayrıntıları görmek için şu sayfayı ziyaret edebilirsiniz: https://kota.universite-hesap.example
 
-Spam
-Normal
+## 5. Temel Promptun Yanıtları
+- **E-posta 1: Spam.** Ödül vaadi, acele ettirme ve şifre talebi içeriyor.
+- **E-posta 2: Normal.** Sade bir dille ders kaydı hakkında bilgi veriyor.
+- **E-posta 3: Normal.** Kota bilgilendirmesi yapıyor, baskıcı bir ifade veya şifre talebi yok.
 
-Kararını verirken e-postanın genel içeriğini ve kullanılan ifadeleri dikkate al.
+## 6. Geliştirilmiş Promptun Yanıtları
 
-Sonuç olarak e-postanın spam olup olmadığını belirt ve kısa bir açıklama yap.
+| İnceleme | E-posta 1 | E-posta 2 | E-posta 3 |
+|---|---|---|---|
+| Gönderen | Güvenilir değil | Kurumla uyumlu görünüyor | Kurum adresinden farklı bir alan adı |
+| Konu | Abartılı ve dikkat çekici | Olağan | Olağan ama işlem yapmaya yönlendirebilir |
+| İçerik | Ödül vaadi ve acele ettirme | Bilgilendirme | Kota uyarısı |
+| Bağlantı ve ifadeler | Şüpheli bağlantı, şifre talebi | Bağlantı veya bilgi talebi yok | Bağlantı doğrulanmalı |
+| Spam skoru | 98 | 8 | 60 |
+| Nihai karar | Spam | Normal | İnsan kontrolü gerekli |
+| Gerekçe | Belirgin oltalama işaretleri var | Risk işareti görülmüyor | Alan adı şüpheli ama kesin karar için bilgi yetersiz |
 
-3. İkinci Prompt: Geliştirilmiş Prompt
+## 7. Karşılaştırma
 
-İkinci promptta e-postanın yalnızca genel içeriğine değil, farklı özelliklerine de dikkat edilmesi istenmiştir.
+| E-posta | Temel prompt | Geliştirilmiş prompt |
+|---|---|---|
+| 1 | Spam | Spam |
+| 2 | Normal | Normal |
+| 3 | Normal | İnsan kontrolü |
 
-Geliştirilmiş Prompt Metni
-Sen dikkatli ve güvenlik odaklı bir spam e-posta analiz asistanısın.
-
-Sana verilen e-postayı ayrıntılı şekilde inceleyerek spam olup olmadığını değerlendir.
-
-Değerlendirme yaparken aşağıdaki özellikleri dikkate al:
-
-E-posta göndereni: Gönderen adresinin güvenilir görünüp görünmediğini incele.
-Konu başlığı: Şüpheli, yanıltıcı veya aşırı dikkat çekici ifadeleri değerlendir.
-E-posta içeriği: Mesajın amacını ve kullanılan ifadeleri incele.
-Şüpheli bağlantılar: Güvenilir görünmeyen veya farklı sitelere yönlendirebilecek bağlantılara dikkat et.
-Acil işlem ifadeleri: Kullanıcıyı acele karar vermeye zorlayan ifadeleri değerlendir.
-Kişisel bilgi ve şifre talepleri: Şifre, banka bilgisi veya kişisel bilgi isteyen mesajları özellikle şüpheli kabul et.
-
-E-postayı şu üç kategoriden biriyle sınıflandır:
-
-Spam
-Normal
-Şüpheli / İnsan kontrolü gerekli
-
-Sonuçta aşağıdaki bilgileri sun:
-
-Gönderen değerlendirmesi
-Konu başlığı değerlendirmesi
-İçerik değerlendirmesi
-Şüpheli bağlantı ve ifade değerlendirmesi
-Spam olma skoru (0-100)
-Nihai karar
-Kararın kısa gerekçesi
-
-Eksik bilgilerden kesin sonuç çıkarma. Şüpheli durumlarda insan kontrolü öner.
-
-4. Kurgusal E-posta Örnekleri
-
-Deneyde üç farklı özellikte e-posta hazırlanmıştır. Örneklerde gerçek kişi veya gerçek e-posta bilgisi kullanılmamıştır.
-
-E-posta 1: Açıkça Spam Olan E-posta
-
-Gönderen: odul-kazandin@example.invalid
-
-Konu: TEBRİKLER! Büyük ödülü kazandınız!
-
-İçerik:
-
-Tebrikler! Yapılan çekilişte büyük ödülü kazandınız. Ödülünüzü hemen almak için aşağıdaki bağlantıya tıklayın.
-
-Ödülünüzü bugün almazsanız hakkınızı kaybedeceksiniz. İşlemi tamamlamak için hesap şifrenizi ve kişisel bilgilerinizi girmeniz gerekmektedir.
-
-Şüpheli bağlantı: https://odul-dogrula.example.invalid
-
-Şüpheli özellikler:
-
-Gerçekçi olmayan ödül vaadi
+## 8. Yorum
+Açık örneklerde (1 ve 2) iki prompt aynı sonucu vermiştir. Fark, belirsiz olan üçüncü e-postada ortaya çıkmıştır. Temel prompt yalnızca içeriğe bakarak e-postayı normal saymış, geliştirilmiş prompt ise gönderen adresindeki farklılığı fark edip insan kontrolü önermiştir. Bence ayrıntılı ölçütler ve üçüncü bir kategori, riskli durumlarda daha güvenli karar verilmesini sağlıyor. Ancak üç örnek, genel bir başarı sonucu çıkarmak için yeterli değildir.
