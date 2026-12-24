@@ -9,9 +9,28 @@ Bu çalışmada, verilen e-posta verileri üzerinden olasılık hesaplamaları y
 
 Projenin Amacı
 
+  
 Projenin temel amacı, yapay zekânın spam e-posta tespitinde nasıl kullanılabileceğini anlamak ve doğru karar vermenin önemini incelemektir.
 
 Ayrıca yanlış sınıflandırmaların nedenlerini değerlendirmek ve insan kontrolünün bu sistemlerdeki rolünü açıklamak hedeflenmiştir.
+## Sistemin Amacı
+Sistem, üniversiteye gelen e-postaları inceleyerek istenmeyen (spam)
+olanları tespit etmeyi ve kullanıcıları bunlardan korumayı amaçlar.
+
+## Girdiler ve Çıktılar
+**Girdiler:** Gönderen adresi, konu başlığı, e-posta metni,
+bağlantılar ve ekler.
+
+**Çıktılar:** Spam skoru (%0–100) ve karar: spam klasörü,
+insan kontrolü veya gelen kutusu.
+
+## Hatalı Karar Durumları
+- **Yanlış pozitif:** Normal e-postanın spam olarak işaretlenmesidir.
+  160 normal e-postanın 16'sında (%10) görülmüştür. Önemli bir
+  duyuru gözden kaçabilir.
+- **Yanlış negatif:** Spam e-postanın işaretlenmemesidir.
+  40 spam e-postanın 10'unda (%25) görülmüştür. Kullanıcı zararlı
+  bir bağlantıya tıklayabilir.
 
 Çalışmada Yapılanlar
 Spam ve normal e-postalara ait veriler incelenmiştir.
